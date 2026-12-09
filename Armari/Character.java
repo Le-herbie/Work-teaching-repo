@@ -1,24 +1,7 @@
-public class Character {
-    private String name;
-    private int level;
-    private int maxHealth;
-    // The full constructor
-    public Character(String name, int level, int maxHealth) {
-        this.name = name;
-        this.level = level;
-        this.maxHealth = maxHealth;
-    }
-    // 1 argument constructor chaining to the full constructor
-    public Character(String name) {
-        this(name, 1, 100);
-    }
-    public String getName() {
-        return name;
-    }
-    public int getLevel() {
-        return level;
-    }
-    public int getMaxHealth() {
-        return maxHealth;
-    }
-}
+public class Character {     private String name;     private int level;     private int maxhealth;
+   public Character(String name, int level, int maxhealth) {         this.name = name;         this.level = level;         this.maxhealth = maxhealth;     }
+   public Character() {         this("Liam", 10, 100);     }
+   public void Liam() {
+        System.out.println(“Name:”);         System.out.println(name);
+        System.out.println(“level:”);         System.out.println(level);
+        System.out.println(“Health”);         System.out.println(maxhealth);     } }
