@@ -1,33 +1,33 @@
-public class Hero extends Character {
-    private String heroClass;
-    private int gold;
-    private Weapon equippedWeapon;
-    // Full Constructor
-    public Hero(String name, int level, int maxHealth, String heroClass, int gold, Weapon equippedWeapon) {
-        super(name, level, maxHealth);
-        this.heroClass = heroClass;
-        this.gold = gold;
-        this.equippedWeapon = equippedWeapon;
-    }
-    // Starter Hero Constructor chaining to the full constructor
-    public Hero(String name, String heroClass) {
-        this(name, 1, 100, heroClass, 50, new Weapon());
-    }
-    // Copy Constructor creating a deep copy of the Hero and their Weapon
-    public Hero(Hero other) {
-        this(
-            other.getName(),
-            other.getLevel(),
-            other.getMaxHealth(),
-            other.heroClass,
-            other.gold,
-            new Weapon(other.equippedWeapon)
-        );
-    }
-    public void printCharacterSheet() {
-        System.out.println("Name:     " + getName() + " (Level " + getLevel() + " " + heroClass +")");
-        System.out.println("Health:   " + getMaxHealth() + " HP");
-        System.out.println("Gold:     " + gold + "g");
-        System.out.println("Equipped: " + equippedWeapon.getInfo());
-    }
+public class Hero {
+    private String heroclass;
+    private int gold;
+    private String equippedweapon;
+    private String name;
+    private int level;
+    private int maxhealth;
+
+    
+    public Hero(String name, int level, int maxhealth, String heroclass, int gold, String equippedweapon) {
+        this.name = name;
+        this.level = level;
+        this.maxhealth = maxhealth;
+        this.heroclass = heroclass;
+        this.gold = gold;
+        this.equippedweapon = equippedweapon;
+    }
+    public Hero() {
+        this("Liam2", 1, 100, "Ranger", 50, “Rusty Dagger”);
+    }
+    public void Liam2() {
+        System.out.println(“Name:”);
+        System.out.println(name);
+        System.out.println(“level”);
+        System.out.println(level);
+        System.out.println(“Class:”);
+        System.out.println(heroclass);
+        System.out.println(“Health:”);
+        System.out.println(maxhealth);
+        System.out.println(“Weapon:”);
+        System.out.println(equippedweapon);
+    }
 }
