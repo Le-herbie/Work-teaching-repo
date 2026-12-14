@@ -1,49 +1,38 @@
 Nora, this is your coding folder, Ill tell you what you need todo and attatch it and commit it in your own branch below.
 
 Week 1:
-Hey nora this can be written in any language for note and you may work with Olivier cuz this is very had.
 
-Part 1: Backend Architecture (Any OOP Language)
+File 1: Weapon.java
+Create a class representing a hero's weapon.
+• Fields: name (String), damage (int), element (String).
+• Constructors:
+	• Weapon(String name, int damage, String element) — sets all fields.
+	• Weapon(String name, int damage) — chains to the full constructor using this(...), setting element to "Physical".
+	• Weapon() — chains to the 2-argument constructor, setting name to "Rusty Dagger" and damage to 5.
+• Method: getInfo() — returns a clean String like "Excalibur (50 Light DMG)".
 
-Choose your preferred backend stack (e.g., Java + HttpServer, Python + FastAPI/Flask, Node.js/TypeScript + Express, or C# + ASP.NET).
+File 2: Character.java (Base Class)
 
-1. Battery Class
+Create a base class for any living entity in the game.
+• Fields: name (String), level (int), maxHealth (int).
+• Constructors:
+	• Character(String name, int level, int maxHealth) — sets all fields.
+	• Character(String name) — chains to the full constructor, setting level to 1 and maxHealth to 100.
+• Getters: Add getName(), getLevel(), and getMaxHealth().
 
-Models a 12V SLA robot battery tracked in the pits.
-• Properties: batteryId (string), voltage (float/double), cycles (int), isPracticeOnly (boolean).
-• Constructor Requirements:
-	• Full Constructor: Accepts all four properties.
-	• New Competition Battery Constructor (Overload or Default Params): Accepts only batteryId, defaulting voltage to 13.1, cycles to 0, and isPracticeOnly to false.
-• Behavior:
-	• isMatchReady(): Returns true only if voltage >= 12.7 and isPracticeOnly is false.
+File 3: Hero.java (Subclass of Character)
 
-2. Subsystem Base Class
+Extend Character to represent a playable hero who carries a Weapon and has gold.
+• Fields: heroClass (String), gold (int), equippedWeapon (Weapon).
+• Constructors:
+	• Full Constructor: Hero(String name, int level, int maxHealth, String heroClass, int gold, Weapon equippedWeapon) — calls super(...) and sets the hero's fields.
+	• Starter Hero Constructor: Hero(String name, String heroClass) — chains to the full constructor using this(...), defaulting level to 1, maxHealth to 100, gold to 50, and creating a new Weapon() (the default Rusty Dagger).
+	• Copy Constructor: Hero(Hero other) — creates a new Hero with the exact same stats and a fresh copy of their Weapon.
+• Method: printCharacterSheet() — prints all character and weapon details neatly to the console.
 
-Models any CAN-connected mechanism on the robot.
-• Properties: name (string), canId (int), currentLimitAmps (int).
-• Constructor Requirements:
-	• Full Constructor: Accepts name, canId, and currentLimitAmps.
-	• Standard Breaker Constructor (Overload or Default Params): Accepts name and canId, defaulting currentLimitAmps to 40.
+File 4: GameLauncher.java (Main Runner)
 
-3. ShooterSubsystem Subclass (Inherits from Subsystem)
-
-Extends Subsystem for a flywheel/launcher mechanism.
-• Additional Properties: targetRpm (int), hasHood (boolean).
-• Constructor Requirements:
-	• Full Constructor: Accepts all base and subclass properties, passing name, canId, and currentLimitAmps up to the parent (super) constructor.
-	• Fixed-Hood Constructor (Overload or Default Params): Accepts name, canId, and targetRpm, defaulting currentLimitAmps to 60 and hasHood to false.
-
-4. Web Server & REST API (server / main entry point)
-
-• Instantiate at least 3 batteries and 2 subsystems using a mix of your full and default constructors.
-• Expose two endpoints:
-	• GET /api/pit-status: Serializes your Battery and Subsystem instances into JSON and returns them to the frontend.
-	• POST /api/batteries: Accepts JSON ({ "batteryId": "BAT-04", "voltage": 12.9 }) from the web UI. If voltage is omitted or null, instantiate the object using your 1-argument default constructor; otherwise, use your full constructor.
-
-Part 2: Frontend Pit UI (index.html + app.js / styles.css)
-
-Use vanilla HTML/CSS/JS—or React/Vue/Svelte if your team prefers.
-• Pit Status Header: Displays your FRC Team Number and an overall "READY FOR QUEUE" badge (green only if at least one battery is match-ready).
-• Battery Bank Grid: Fetches /api/pit-status and renders a card for each battery showing voltage, cycle count, and a color-coded status badge (MATCH READY vs. CHARGE / PRACTICE).
-• Subsystem & CAN Table: Lists each mechanism's name, CAN ID, amp limit, target RPM, and hood status.
-• Quick-Log Battery Form: Lets a pit crew member type a Battery ID (and optional voltage) and click "Log Battery" to hit POST /api/batteries and refresh the dashboard without reloading the page.
+Write a main method that brings everything together:
+1. Create a custom weapon ("Flame Sword", 35, "Fire") and a basic weapon ("Wooden Bow", 12).
+2. Create three heroes using all three Hero constructors (a custom high-level hero, a brand-new starter hero, and a clone of the custom hero).
+3. Print out all three character sheets to verify your defaults and chaining worked.
